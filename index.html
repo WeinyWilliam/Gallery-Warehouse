@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toán qua video</title>
+  <meta name="description" content="Tuyển tập clip toán học từ TikTok, YouTube và Facebook.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <h1 class="logo"><span>∑</span> Toán qua video</h1>
+      <input id="search" type="search" placeholder="Tìm clip…" aria-label="Tìm clip">
+      <div class="actions">
+        <button id="btn-add" class="btn primary" hidden>+ Thêm clip</button>
+        <button id="btn-settings" class="btn ghost" title="Quản trị" aria-label="Quản trị">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="filters" class="filters" aria-label="Lọc theo chủ đề"></div>
+    <p id="count" class="count"></p>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <footer class="wrap foot">Bấm vào clip để xem trên nền tảng gốc.</footer>
+
+  <!-- Add / edit clip -->
+  <dialog id="editor">
+    <form id="editor-form" method="dialog" autocomplete="off">
+      <h2 id="editor-title">Thêm clip</h2>
+
+      <label>Link clip (TikTok / YouTube / Facebook)
+        <div class="row">
+          <input id="f-url" type="url" placeholder="https://…" required>
+          <button type="button" id="f-fetch" class="btn">Tự lấy thông tin</button>
+        </div>
+      </label>
+
+      <label>Tên clip
+        <input id="f-title" type="text" required>
+      </label>
+
+      <label>Mô tả
+        <textarea id="f-desc" rows="3"></textarea>
+      </label>
+
+      <div class="field">
+        <span class="lbl">Chủ đề (tag)</span>
+        <div id="f-tags" class="chips editable"></div>
+        <input id="f-tag-input" type="text" placeholder="Gõ tag rồi Enter…">
+        <div id="f-tag-suggest" class="chips suggest"></div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">Ảnh bìa</span>
+        <div class="thumb-row">
+          <img id="f-thumb-preview" alt="" hidden>
+          <div class="thumb-inputs">
+            <input id="f-thumb-url" type="url" placeholder="Dán link ảnh (tuỳ chọn)">
+            <label class="btn file">Hoặc chọn ảnh từ máy
+              <input id="f-thumb-file" type="file" accept="image/*" hidden>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <p id="f-status" class="status" role="status"></p>
+
+      <div class="dlg-actions">
+        <button type="button" id="f-delete" class="btn danger" hidden>Xoá</button>
+        <span class="spacer"></span>
+        <button type="button" id="f-cancel" class="btn">Huỷ</button>
+        <button type="submit" id="f-save" class="btn primary">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Admin settings -->
+  <dialog id="settings">
+    <form id="settings-form" method="dialog" autocomplete="off">
+      <h2>Quản trị</h2>
+      <p class="hint">Nhập GitHub token để thêm/sửa clip ngay trên web. Token chỉ lưu trong trình duyệt này. Xem hướng dẫn tạo token trong README.</p>
+      <label>Tài khoản GitHub (owner)<input id="s-owner" type="text" required></label>
+      <label>Tên repo<input id="s-repo" type="text" required></label>
+      <div class="row">
+        <label>Nhánh<input id="s-branch" type="text" value="main"></label>
+        <label>File dữ liệu<input id="s-path" type="text" value="videos.json"></label>
+      </div>
+      <label>Token (fine-grained, quyền Contents: Read and write)
+        <input id="s-token" type="password" placeholder="github_pat_…">
+      </label>
+      <p id="s-status" class="status" role="status"></p>
+      <div class="dlg-actions">
+        <button type="button" id="s-logout" class="btn danger" hidden>Đăng xuất</button>
+        <span class="spacer"></span>
+        <button type="button" id="s-cancel" class="btn">Đóng</button>
+        <button type="submit" class="btn primary">Kiểm tra &amp; lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
