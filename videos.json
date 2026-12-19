@@ -105,7 +105,9 @@
       "platform": "facebook",
       "title": "Tâm tỉ cự 2",
       "description": "",
-      "tags": [],
+      "tags": [
+        "Hình học"
+      ],
       "thumbnail": "",
       "added": "2026-12-19T14:54:51.498Z"
     }
